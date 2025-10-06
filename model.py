@@ -6,84 +6,83 @@ class CIFAR10CNN2(nn.Module):
         super().__init__()
 
         self.block1 = nn.Sequential(
-            nn.Conv2d(3, 32, 3, 1, 1, bias=False),
+            nn.Conv2d(3, 32, kernel_size=3, stride=1, padding=1, dilation=1, groups=1, bias=False),
             nn.BatchNorm2d(32),
             nn.ReLU(inplace=True),
             nn.Dropout2d(0.04),
 
-            nn.Conv2d(32, 32, 3, 1, 1, bias=False),
+            nn.Conv2d(32, 32, kernel_size=3, stride=1, padding=1, dilation=1, groups=1, bias=False),
             nn.BatchNorm2d(32),
             nn.ReLU(inplace=True),
             nn.Dropout2d(0.04),
 
-            nn.Conv2d(32, 32, 3, 1, 1, bias=False),
+            nn.Conv2d(32, 32, kernel_size=3, stride=1, padding=1, dilation=1, groups=1, bias=False),
             nn.BatchNorm2d(32),
             nn.ReLU(inplace=True),
             nn.Dropout2d(0.04),
 
-            nn.Conv2d(32, 32, 3, 2, 1, bias=False),
+            nn.Conv2d(32, 32, kernel_size=3, stride=2, padding=1, dilation=1, groups=1, bias=False),
             nn.BatchNorm2d(32),
             nn.ReLU(inplace=True),
             nn.Dropout2d(0.04)
         )
 
         self.block2 = nn.Sequential(
-            nn.Conv2d(32, 64, 3, 1, 1, bias=False),
+            nn.Conv2d(32, 64, kernel_size=3, stride=1, padding=1, dilation=1, groups=1, bias=False),
             nn.BatchNorm2d(64),
             nn.ReLU(inplace=True),
             nn.Dropout2d(0.04),
 
-            nn.Conv2d(64, 64, 3, 2, 1, bias=False),
+            nn.Conv2d(64, 64, kernel_size=3, stride=2, padding=1, dilation=1, groups=1, bias=False),
             nn.BatchNorm2d(64),
             nn.ReLU(inplace=True),
             nn.Dropout2d(0.04)
         )
 
-
         self.block3 = nn.Sequential(
-            nn.Conv2d(64, 64, 3, 1, 1, groups=64, bias=False), # Depthwise Convolution
+            nn.Conv2d(64, 64, kernel_size=3, stride=1, padding=1, dilation=1, groups=64, bias=False),  # Depthwise
             nn.BatchNorm2d(64),
             nn.ReLU(inplace=True),
             nn.Dropout2d(0.04),
 
-            nn.Conv2d(64, 128, 1, bias=False), # Pointwise Convolution
+            nn.Conv2d(64, 128, kernel_size=1, stride=1, padding=0, dilation=1, groups=1, bias=False),  # Pointwise
             nn.BatchNorm2d(128),
             nn.ReLU(inplace=True),
             nn.Dropout2d(0.04),
 
-            nn.Conv2d(128, 128, 3, 2, 1, dilation=2, groups=128, bias=False), # Depthwise Convolution + Dilated Convolution
+            nn.Conv2d(128, 128, kernel_size=3, stride=2, padding=1, dilation=2, groups=128, bias=False),  # Depthwise + Dilated
             nn.BatchNorm2d(128),
             nn.ReLU(inplace=True),
             nn.Dropout2d(0.04),
 
-            nn.Conv2d(128, 128, 1, bias=False), # Pointwise Convolution
+            nn.Conv2d(128, 128, kernel_size=1, stride=1, padding=0, dilation=1, groups=1, bias=False),  # Pointwise
             nn.BatchNorm2d(128),
             nn.ReLU(inplace=True),
             nn.Dropout2d(0.05)
         )
 
         self.block4 = nn.Sequential(
-            nn.Conv2d(128, 128, 3, 1, 1, groups=128, bias=False), # Depthwise Convolution
+            nn.Conv2d(128, 128, kernel_size=3, stride=1, padding=1, dilation=1, groups=128, bias=False),  # Depthwise
             nn.BatchNorm2d(128),
             nn.ReLU(inplace=True),
             nn.Dropout2d(0.04),
 
-            nn.Conv2d(128, 256, 1, bias=False), # Pointwise Convolution
+            nn.Conv2d(128, 256, kernel_size=1, stride=1, padding=0, dilation=1, groups=1, bias=False),  # Pointwise
             nn.BatchNorm2d(256),
             nn.ReLU(inplace=True),
             nn.Dropout2d(0.04),
 
-            nn.Conv2d(256, 32, 1, bias=False),#1X1 convolution to reduce channels
+            nn.Conv2d(256, 32, kernel_size=1, stride=1, padding=0, dilation=1, groups=1, bias=False),   # 1x1 reduce
             nn.BatchNorm2d(32),
             nn.ReLU(inplace=True),
             nn.Dropout2d(0.04),
 
-            nn.Conv2d(32, 32, 3, 1, 1, bias=False),#3X3 convolution
+            nn.Conv2d(32, 32, kernel_size=3, stride=1, padding=1, dilation=1, groups=1, bias=False),   # 3x3 conv
             nn.BatchNorm2d(32),
             nn.ReLU(inplace=True),
             nn.Dropout2d(0.04),
 
-            nn.Conv2d(32, 512, 1, bias=False),#1X1 convolution to increase channels
+            nn.Conv2d(32, 512, kernel_size=1, stride=1, padding=0, dilation=1, groups=1, bias=False),  # 1x1 increase
             nn.BatchNorm2d(512),
             nn.ReLU(inplace=True),
             nn.Dropout2d(0.04),
@@ -100,3 +99,4 @@ class CIFAR10CNN2(nn.Module):
         x = self.gap(x)
         x = x.view(x.size(0), -1)
         return self.fc(x)
+
